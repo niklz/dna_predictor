@@ -425,10 +425,10 @@ generate_trial_process_suite <- function(trial_data) {
   trace_exp <- trial_eventlog %>% trace_explorer(coverage = 1.0)
   
   animation_abs <- trial_eventlog %>%
-    animate_process(mode = "absolute", duration = 120, mapping = token_aes(color = token_scale("trial_arm", scale = "ordinal", range = c("#3498db", "#e74c3c"))))
+    animate_process(mode = "absolute", initial_state = "paused", duration = 120, mapping = token_aes(color = token_scale("trial_arm", scale = "ordinal", range = c("#3498db", "#e74c3c"))))
   
   animation_rel <- trial_eventlog %>%
-    animate_process(mode = "relative", duration = 120, mapping = token_aes(color = token_scale("trial_arm", scale = "ordinal", range = c("#3498db", "#e74c3c"))))
+    animate_process(mode = "relative", initial_state = "paused", duration = 120, mapping = token_aes(color = token_scale("trial_arm", scale = "ordinal", range = c("#3498db", "#e74c3c"))))
   
   return(list(
     event_log = trial_eventlog,

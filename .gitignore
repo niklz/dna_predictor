@@ -15,9 +15,18 @@
 # ==========================================
 # 1. Ignore everything inside the data directory
 data/*
+*.csv
+*.rds
 
 # 2. But do not ignore the data directory itself
 !data/
 
 # 3. Explicitly allow ONLY ae_impacts.csv inside data/
 !data/ae_impacts.csv
+
+# 4. java bits
+*.js
+
+# 5. figures
+*.png
+*.pdf

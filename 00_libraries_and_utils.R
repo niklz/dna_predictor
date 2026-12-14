@@ -381,10 +381,15 @@ generate_appointment_manifest <- function(new_appointments, op_threshold, rf_mod
     mutate(
       dna_probability = calibrated_predictions$.pred_DNA,
       risk_profile = ifelse(dna_probability >= op_threshold, "high-risk", "low-risk"),
-      trial_arm = "not in trial"
+      trial_arm = "not in trial",
+      .row_order = row_number()
     )
-  
-  # Group-based stratified randomisation at the tumoursite level
+
+  # Group-based stratified randomisation at the tumoursite level.
+  # group_modify() returns the rows sorted by tumour site, so they are put back in their original
+  # order afterwards: the date of birth, appointment time, clinic site and language columns below
+  # are read from new_appointments by position, and would otherwise land on other patients' rows.
+  # Arms are allocated exactly as before (same groups, same order, same random draws).
   final_manifest <- final_manifest %>%
     group_by(tumoursite) %>%
     group_modify(~ {
@@ -405,8 +410,10 @@ generate_appointment_manifest <- function(new_appointments, op_threshold, rf_mod
       }
       .x
     }) %>%
-    ungroup()
-  
+    ungroup() %>%
+    arrange(.row_order) %>%
+    select(-.row_order)
+
   # F. Generate primary keys, collapse flags, and map variables (35 columns total)
   message("Generating unique keys and collapsing vulnerability flags...")
   
